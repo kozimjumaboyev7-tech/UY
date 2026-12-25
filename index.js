@@ -2,7 +2,21 @@ require('dotenv').config();
 
 const fs = require('fs');
 const path = require('path');
+const http = require('http');
 const { Telegraf, Markup, session } = require('telegraf');
+
+// ==================================
+// RENDER UCHUN HTTP PORT
+// ==================================
+
+const PORT = process.env.PORT || 3000;
+
+http
+    .createServer((req, res) => {
+        res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
+        res.end('Bot ishlayapti');
+    })
+    .listen(PORT, '0.0.0.0', () => console.log(`HTTP server: ${PORT}-port`));
 
 const BOT_TOKEN = process.env.BOT_TOKEN;
 const AMOCRM_DOMAIN = process.env.AMOCRM_DOMAIN;
